@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor 🏠</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #1d4350, #a43931);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff4b2b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff416c;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🏠 House Price Prediction</h1>
+
+    <form method="POST">
+        <input type="number" name="area" placeholder="Area (sqft)" required><br>
+        <input type="number" name="rooms" placeholder="Number of Rooms" required><br>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if price %}
+    <div class="result">
+        💰 Estimated Price: ₹ {{ price }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
